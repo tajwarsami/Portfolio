@@ -3,6 +3,8 @@ import { FiGithub, FiLinkedin, FiMail, FiDownload, FiArrowUpRight } from 'react-
 const stack = ['React', 'Node.js', 'TypeScript', 'MongoDB', 'Next.js', 'AI / ML']
 
 export default function Hero() {
+    const publicPath = import.meta.env.BASE_URL
+
     return (
         <section className="hero-root" id="hero" style={{ minHeight: '100vh', padding: 0, overflow: 'hidden' }}>
             <div className="hero-layout" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', minHeight: '100vh' }}>
@@ -47,7 +49,7 @@ export default function Hero() {
                             <a href="#projects" className="btn btn-primary" style={{ padding: '1rem 2rem' }}>
                                 View Masterpieces <FiArrowUpRight />
                             </a>
-                            <a href="/resume.pdf" className="btn btn-ghost" style={{ padding: '1rem 2rem' }} download>
+                            <a href={`${publicPath}resume.pdf`} className="btn btn-ghost" style={{ padding: '1rem 2rem' }} download>
                                 <FiDownload /> Download Resume
                             </a>
                         </div>
@@ -75,7 +77,7 @@ export default function Hero() {
                 <div className="hero-right" style={{ position: 'relative', overflow: 'hidden', backgroundColor: '#050505' }}>
                     <div style={{ position: 'absolute', inset: 0, zIndex: 1 }}>
                         <img
-                            src="/assets/profile.jpg"
+                            src={`${publicPath}assets/profile.svg`}
                             alt="Tajwar Hossain"
                             style={{
                                 width: '100%',

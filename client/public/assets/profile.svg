@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-labelledby="title desc">
+  <title id="title">Tajwar Hossain portrait placeholder</title>
+  <desc id="desc">A stylized monochrome developer portrait used as a deploy-safe portfolio image.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5f0e8"/>
+      <stop offset="1" stop-color="#a9a39b"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#242424"/>
+      <stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 0.18"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="900" height="1200" fill="#050505"/>
+  <path d="M0 0h900v1200H0z" fill="url(#ink)"/>
+  <g opacity="0.16" stroke="#f5f0e8" stroke-width="1">
+    <path d="M80 0v1200M180 0v1200M280 0v1200M380 0v1200M480 0v1200M580 0v1200M680 0v1200M780 0v1200"/>
+    <path d="M0 120h900M0 240h900M0 360h900M0 480h900M0 600h900M0 720h900M0 840h900M0 960h900M0 1080h900"/>
+  </g>
+  <circle cx="470" cy="390" r="145" fill="url(#paper)"/>
+  <path d="M305 725c20-120 85-188 165-188s145 68 165 188l48 285H257l48-285z" fill="url(#paper)"/>
+  <path d="M310 428c22-140 95-220 210-220 77 0 135 32 174 96-48-26-104-34-167-24-112 18-178 68-217 148z" fill="#050505" opacity="0.9"/>
+  <path d="M280 1010h405l-28-165H308l-28 165z" fill="#050505" opacity="0.35"/>
+  <path d="M250 1090h440" stroke="#d8ff62" stroke-width="10"/>
+  <text x="80" y="1040" fill="#f5f0e8" opacity="0.12" font-family="Arial, sans-serif" font-size="142" font-weight="700">TH</text>
+  <text x="625" y="175" fill="#d8ff62" font-family="monospace" font-size="28" letter-spacing="8">DHAKA</text>
+  <rect width="900" height="1200" filter="url(#grain)"/>
+</svg>
