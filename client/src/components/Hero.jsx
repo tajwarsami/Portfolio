@@ -1,6 +1,6 @@
-import { FiGithub, FiLinkedin, FiMail, FiDownload, FiArrowUpRight } from 'react-icons/fi'
+import { FiGithub, FiLinkedin, FiMail, FiArrowUpRight } from 'react-icons/fi'
 
-const stack = ['React', 'Node.js', 'TypeScript', 'MongoDB', 'Next.js', 'AI / ML']
+const stack = ['React', 'Vue.js 3', 'Node.js', 'Express.js', 'MongoDB', 'FastAPI']
 
 export default function Hero() {
     const publicPath = import.meta.env.BASE_URL
@@ -25,13 +25,13 @@ export default function Hero() {
                         </div>
                         <div className="mono" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: 'var(--muted)', fontSize: '0.7rem', border: '1px solid var(--border-muted)', padding: '0.4rem 0.8rem' }}>
                             <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#4ade80', boxShadow: '0 0 10px #4ade80' }} />
-                            Active for Projects
+                            Open to Opportunities
                         </div>
                     </nav>
-
                     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '2rem 0' }}>
                         <div style={{ overflow: 'hidden', marginBottom: '1.5rem' }}>
                             <p className="mono" style={{ color: 'var(--accent)', fontSize: '0.8rem', transform: 'translateY(0)' }}>
+                                Software Engineering Student · Full-Stack Developer
                             </p>
                         </div>
 
@@ -40,17 +40,17 @@ export default function Hero() {
                             <span style={{ WebkitTextStroke: '1px var(--paper)', color: 'transparent' }}>HOSSAIN</span>
                         </h1>
 
-                        <p style={{ fontSize: '1.05rem', fontWeight: 300, color: 'var(--muted)', maxWidth: 420, marginBottom: '3rem', lineSpacing: '1.8' }}>
-                            Architecting <em style={{ color: 'var(--paper)', fontStyle: 'normal' }}>clean, scalable</em> digital solutions.
-                            Bridging the gap between complex backend logic and pixel-perfect interfaces.
+                        <p style={{ fontSize: '1.05rem', fontWeight: 300, color: 'var(--muted)', maxWidth: 420, marginBottom: '3rem', lineHeight: '1.8' }}>
+                            Building <em style={{ color: 'var(--paper)', fontStyle: 'normal' }}>responsive, API-driven</em> web applications with React, Vue, Node.js, and MongoDB.
+                            Experienced in school platforms, job portals, and real-time communication systems.
                         </p>
 
                         <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
                             <a href="#projects" className="btn btn-primary" style={{ padding: '1rem 2rem' }}>
-                                View Masterpieces <FiArrowUpRight />
+                                View Projects <FiArrowUpRight />
                             </a>
-                            <a href={`${publicPath}resume.pdf`} className="btn btn-ghost" style={{ padding: '1rem 2rem' }} download>
-                                <FiDownload /> Download Resume
+                            <a href="#contact" className="btn btn-ghost" style={{ padding: '1rem 2rem' }}>
+                                <FiMail /> Contact Me
                             </a>
                         </div>
                     </div>
@@ -77,7 +77,7 @@ export default function Hero() {
                 <div className="hero-right" style={{ position: 'relative', overflow: 'hidden', backgroundColor: '#050505' }}>
                     <div style={{ position: 'absolute', inset: 0, zIndex: 1 }}>
                         <img
-                            src={`${publicPath}assets/profile.svg`}
+                            src={`${publicPath}assets/tajwar.jpg`}
                             alt="Tajwar Hossain"
                             style={{
                                 width: '100%',

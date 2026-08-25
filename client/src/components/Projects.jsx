@@ -2,20 +2,20 @@ import { FiGithub, FiExternalLink, FiFolder } from 'react-icons/fi'
 
 const projects = [
   {
-    title: 'Social Sphere',
-    category: 'Full-Stack Social Media',
-    desc: 'Interactive platform with real-time chat (WebSockets), stories, friend management, and interactive games. Integrated secure session management.',
-    tech: ['React', 'Node.js', 'WebSocket', 'Supabase', 'SendGrid'],
-    link: '#',
-    github: 'https://github.com/tajwarsami/Social_Sphere.git'
+    title: 'Dynamic School Website',
+    category: 'Vue Single-Page App',
+    desc: 'Responsive school website delivering notices, news, downloads, media galleries, and institute information through dynamic API-driven rendering with fallback data loading.',
+    tech: ['JavaScript', 'Vue.js 3', 'Vite', 'Pinia', 'Vue Router'],
+    link: 'https://school-website-six-nu.vercel.app/',
+    github: 'https://github.com/automateitdev/School_Website.git'
   },
   {
-    title: 'Image Classification',
-    category: 'AI / Deep Learning',
-    desc: 'Web-based image identification system using custom CNN architecture with TensorFlow. Served via FastAPI for real-time processing.',
-    tech: ['CNN', 'TensorFlow', 'FastAPI', 'Streamlit', 'Docker'],
-    link: '#',
-    github: 'https://github.com/tajwarsami/Image-Classification-CNN.git'
+    title: 'School Management Platform Website',
+    category: 'Frontend Product Website',
+    desc: 'Frontend-only responsive website covering product pages, features, pricing, blogs, team information, demo requests, accordions, blog details, and scroll restoration.',
+    tech: ['JavaScript', 'Vue.js', 'Vite', 'Vue Router'],
+    link: 'https://tiny-kelpie-e2d5f4.netlify.app/',
+    github: 'https://github.com/tajwarsami/School-Management.git'
   },
   {
     title: 'Job Portal',
@@ -33,14 +33,6 @@ const projects = [
     link: '#',
     github: 'https://github.com/tajwarsami/Chat_Application-Java_Socket.git'
   },
-  {
-    title: 'Full-Stack ToDo',
-    category: 'Task Management',
-    desc: 'Productivity application with complete CRUD operations and persistent storage using MongoDB for efficient data retrieval.',
-    tech: ['React', 'Node.js', 'MongoDB'],
-    link: '#',
-    github: 'https://github.com/tajwarsami/ToDoproject.git'
-  }
 ]
 
 export default function Projects() {

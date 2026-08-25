@@ -6,7 +6,7 @@ export default function Footer() {
             <div className="container">
                 <div className="footer-layout">
                     <div className="footer-brand">
-                        <h2 className="footer-logo">AC<span>.</span></h2>
+                        <h2 className="footer-logo">TH<span>.</span></h2>
                         <p className="footer-tagline">
                             Software Engineer crafting scalable web experiences.
                         </p>
@@ -31,10 +31,10 @@ export default function Footer() {
                 </div>
 
                 <div className="footer-bottom">
-                    <p className="mono">© 2025 Tajwar Hossain. Designed & Built with Passion.</p>
+                    <p className="mono">© 2026 Tajwar Hossain. Designed & Built with Passion.</p>
                     <div className="footer-tech-badges">
                         <span className="pill">React</span>
-                        <span className="pill">Node.js</span>
+                        <span className="pill">Vue.js</span>
                         <span className="pill">Vite</span>
                     </div>
                 </div>

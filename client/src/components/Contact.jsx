@@ -1,24 +1,46 @@
 import { useState } from 'react'
-import { FiMail, FiGithub, FiLinkedin, FiSend, FiArrowRight } from 'react-icons/fi'
+import { FiMail, FiGithub, FiLinkedin, FiSend, FiPhone, FiMapPin } from 'react-icons/fi'
 
 export default function Contact() {
     const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' })
     const [sending, setSending] = useState(false)
     const [sent, setSent] = useState(false)
+    const [statusMessage, setStatusMessage] = useState('')
 
     const handleSubmit = async (e) => {
         e.preventDefault()
         setSending(true)
+        setSent(false)
+        setStatusMessage('')
 
-        setTimeout(() => {
-            setSending(false)
+        try {
+            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+            const response = await fetch(`${apiUrl}/api/contact`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+            const data = await response.json()
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || 'Could not send message.')
+            }
+
             setSent(true)
+            setStatusMessage(data.message || 'Message sent successfully.')
             setFormData({ name: '', email: '', subject: '', message: '' })
-        }, 1500)
+        } catch (error) {
+            setStatusMessage(error.message || 'Could not send message. Please email me directly.')
+        } finally {
+            setSending(false)
+        }
     }
 
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value })
+        if (sent) setSent(false)
     }
 
     return (
@@ -31,7 +53,7 @@ export default function Contact() {
                     <div className="contact-info" data-aos="fade-up">
                         <h3 className="contact-heading">Collaboration Or Just A Friendly Hello.</h3>
                         <p className="contact-sub">
-                            I&apos;m currently looking for new opportunities. Whether you have a question or just want to say hi, I&apos;ll try my best to get back to you!
+                            I&apos;m open to software engineering opportunities, internships, and collaboration. Whether you have a question or just want to say hi, I&apos;ll try my best to get back to you!
                         </p>
 
                         <div className="contact-links">
@@ -42,6 +64,20 @@ export default function Contact() {
                                     <div className="contact-value">tajwarhossain2808@gmail.com</div>
                                 </div>
                             </a>
+                            <a href="tel:+8801571102974" className="contact-card">
+                                <div className="contact-icon"><FiPhone /></div>
+                                <div>
+                                    <div className="mono" style={{ fontSize: '0.65rem', color: 'var(--muted)' }}>Phone</div>
+                                    <div className="contact-value">+880 1571102974</div>
+                                </div>
+                            </a>
+                            <div className="contact-card">
+                                <div className="contact-icon"><FiMapPin /></div>
+                                <div>
+                                    <div className="mono" style={{ fontSize: '0.65rem', color: 'var(--muted)' }}>Location</div>
+                                    <div className="contact-value">Demra, Dhaka</div>
+                                </div>
+                            </div>
                             <a href="https://github.com/tajwarsami" target="_blank" rel="noreferrer" className="contact-card">
                                 <div className="contact-icon"><FiGithub /></div>
                                 <div>
@@ -87,6 +123,9 @@ export default function Contact() {
                                     <>Send Message <FiSend /></>
                                 )}
                             </button>
+                            {statusMessage && (
+                                <p className={`form-status mono ${sent ? 'success' : 'error'}`}>{statusMessage}</p>
+                            )}
                         </form>
                     </div>
                 </div>
@@ -191,6 +230,19 @@ export default function Contact() {
           outline: none;
           border-color: var(--accent);
           background: rgba(245, 240, 232, 0.05);
+        }
+
+        .form-status {
+          font-size: 0.72rem;
+          line-height: 1.5;
+        }
+
+        .form-status.success {
+          color: #4ade80;
+        }
+
+        .form-status.error {
+          color: var(--accent);
         }
 
         @media (max-width: 900px) {

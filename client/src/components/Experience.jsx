@@ -1,18 +1,11 @@
 export default function Experience() {
     const experiences = [
         {
-            company: 'Freelance / Open Source',
-            role: 'Full-Stack Developer',
-            period: '2023 — Present',
-            desc: 'Building scalable web applications for various clients globally. Focus on high-performance React applications and robust Node.js backends.',
-            tech: ['MERN', 'TypeScript', 'Next.js', 'AWS']
-        },
-        {
-            company: 'Tech Academy (Training)',
-            role: 'Full-Stack Intern',
-            period: '2022 — 2023',
-            desc: 'Mastered the core concepts of web development, from semantic HTML to building complex state-managed React applications.',
-            tech: ['React', 'Node.js', 'MongoDB', 'Git']
+            company: 'Automate IT Ltd · Dhaka, BD',
+            role: 'Software Engineer Intern',
+            period: 'Jan 2026 — Apr 2026',
+            desc: 'Developed and maintained a dynamic school website with notices, news, academic information, events, and media galleries through API-driven rendering. Built the frontend of a School Management Platform for feature exploration, package comparison, service details, and product inquiries. Also developed the company marketing website to showcase products, services, and solutions.',
+            tech: ['JavaScript', 'Vue.js 3', 'Vite', 'Pinia', 'Vue Router', 'Node.js']
         }
     ]
 

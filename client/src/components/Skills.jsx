@@ -1,4 +1,4 @@
-import { FiLayout, FiServer, FiDatabase, FiSettings, FiType, FiAward } from 'react-icons/fi'
+import { FiLayout, FiDatabase, FiType, FiAward } from 'react-icons/fi'
 
 const skillCategories = [
   {
@@ -7,19 +7,19 @@ const skillCategories = [
     skills: ['C', 'C++', 'Python', 'Java', 'JavaScript', 'TypeScript', 'SQL']
   },
   {
-    title: 'Frameworks',
+    title: 'Frameworks & Technologies',
     icon: <FiLayout />,
-    skills: ['React', 'Node.js', 'Express.js', 'FastAPI', 'Next.js', 'Tailwind']
+    skills: ['React', 'Vue.js 3', 'Node.js', 'Express.js', 'FastAPI', 'Tailwind', 'Vite']
   },
   {
-    title: 'Libraries & AI',
+    title: 'Libraries',
     icon: <FiAward />,
-    skills: ['TensorFlow', 'Selenium', 'Socket.IO', 'WebSocket', 'Next.Auth', 'Streamlit', 'TipTap']
+    skills: ['NumPy', 'Pandas', 'Matplotlib', 'Socket.IO', 'WebSocket', 'Selenium', 'TensorFlow', 'Streamlit', 'TipTap', 'Pinia', 'Vue Router']
   },
   {
     title: 'Data & Tools',
     icon: <FiDatabase />,
-    skills: ['MongoDB', 'MySQL', 'PostgreSQL', 'Supabase', 'GitHub', 'Docker', 'Postman', 'Gen-AI API']
+    skills: ['MongoDB', 'MySQL', 'PostgreSQL', 'GitHub', 'VS Code', 'Postman', 'SendGrid', 'Docker', 'Gen-AI API', 'Cloudinary']
   }
 ]
 

@@ -2,9 +2,9 @@ import { FiUser, FiCode, FiBriefcase } from 'react-icons/fi'
 
 export default function About() {
     const stats = [
-        { label: 'Years Experience', value: '2+', icon: <FiBriefcase /> },
-        { label: 'Projects Completed', value: '15+', icon: <FiCode /> },
-        { label: 'Happy Clients', value: '10+', icon: <FiUser /> },
+        { label: 'Internship Completed', value: '2026', icon: <FiBriefcase /> },
+        { label: 'Featured Projects', value: '4', icon: <FiCode /> },
+        { label: 'Problems Solved', value: '400+', icon: <FiUser /> },
     ]
 
     return (
@@ -19,13 +19,13 @@ export default function About() {
                         <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 300px', gap: '4rem', alignItems: 'start' }}>
                             <div className="about-text">
                                 <p style={{ fontSize: '1.1rem', marginBottom: '1.5rem', color: 'var(--paper)' }}>
-                                    Hello! I&apos;m <span style={{ color: 'var(--accent)' }}>Tajwar Hossain</span>, a Software Engineer based in Bangladesh with a passion for building high-performance web applications.
+                                    Hello! I&apos;m <span style={{ color: 'var(--accent)' }}>Tajwar Hossain</span>, a Software Engineering student at Shahjalal University of Science and Technology based in Dhaka, Bangladesh.
                                 </p>
                                 <p style={{ color: 'var(--muted)', marginBottom: '1.5rem' }}>
-                                    My journey in tech started when I first discovered the power of building things that people could interact with. Today, I specialize in the MERN stack, crafting applications that are not only functional but also deliver a premium user experience.
+                                    I build responsive, API-driven web applications using React, Vue.js, Node.js, Express, MongoDB, and related tools. During my Software Engineer Internship at Automate IT Ltd, I worked on dynamic school websites, a school management platform, and the company&apos;s official marketing site.
                                 </p>
                                 <p style={{ color: 'var(--muted)', marginBottom: '2.5rem' }}>
-                                    I thrive on solving complex problems and I&apos;m constantly learning new technologies to stay at the forefront of the industry. Currently, I&apos;m deep-diving into AI integrations and scalable micro-services.
+                                    I also have experience with Java socket programming, Python data libraries, FastAPI, TensorFlow, and competitive programming, with 400+ solved problems across multiple platforms.
                                 </p>
 
                                 <div className="stats-grid">

@@ -1,14 +1,22 @@
 const express = require('express')
 const cors = require('cors')
 const dotenv = require('dotenv')
+const nodemailer = require('nodemailer')
 
 dotenv.config()
 
 const app = express()
 const PORT = process.env.PORT || 5000
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+}[char]))
 
 app.use(cors({
-    origin: ['http://localhost:5173', 'http://localhost:3000'],
+    origin: [/^http:\/\/localhost:\d+$/, /^http:\/\/127\.0\.0\.1:\d+$/],
     credentials: true
 }))
 app.use(express.json())
@@ -36,17 +44,47 @@ app.post('/api/contact', async (req, res) => {
         })
     }
 
-    console.log('\n📬 New Contact Form Submission:')
-    console.log('--------------------------------')
-    console.log(`  Name:    ${name}`)
-    console.log(`  Email:   ${email}`)
-    console.log(`  Subject: ${subject}`)
-    console.log(`  Message: ${message}`)
-    console.log('--------------------------------\n')
+    if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD || !process.env.CONTACT_RECEIVER_EMAIL) {
+        console.warn('Contact form received, but Gmail SMTP env vars are missing.')
+        return res.status(500).json({
+            success: false,
+            message: 'Email service is not configured yet.'
+        })
+    }
+
+    const transporter = nodemailer.createTransport({
+        service: 'gmail',
+        auth: {
+            user: process.env.GMAIL_USER,
+            pass: process.env.GMAIL_APP_PASSWORD
+        }
+    })
+
+    await transporter.sendMail({
+        from: `"${name}" <${process.env.GMAIL_USER}>`,
+        to: process.env.CONTACT_RECEIVER_EMAIL,
+        replyTo: email,
+        subject: `Portfolio contact: ${subject}`,
+        text: [
+            `Name: ${name}`,
+            `Email: ${email}`,
+            `Subject: ${subject}`,
+            '',
+            message
+        ].join('\n'),
+        html: `
+            <h2>New portfolio contact message</h2>
+            <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+            <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+            <p><strong>Subject:</strong> ${escapeHtml(subject)}</p>
+            <p><strong>Message:</strong></p>
+            <p>${escapeHtml(message).replace(/\n/g, '<br />')}</p>
+        `
+    })
 
     return res.status(200).json({
         success: true,
-        message: 'Message received! I will get back to you soon.'
+        message: 'Message sent successfully.'
     })
 })
 

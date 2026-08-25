@@ -7,16 +7,16 @@ export default function Education() {
       icon: <FiBookOpen />,
       title: 'B.Sc. in Software Engineering',
       institution: 'Shahjalal University of Science and Technology (SUST)',
-      period: 'March 2022 — Present',
-      desc: 'Currently in final year. Focused on AI/ML research and software engineering principles. CGPA: 3.25/4.00 (Through 6th semester).'
+      period: '2022 — 2026',
+      desc: 'Undergraduate study in software engineering, with practical work across frontend, backend, databases, and applied AI/ML technologies.'
     },
     {
       type: 'Achievement',
       icon: <FiAward />,
       title: 'AIIM App Funding',
       institution: 'University Innovation Hub Project, SUST',
-      period: '2023',
-      desc: 'Secured funding for innovative application development after presenting a structured business idea.'
+      period: 'SUST',
+      desc: 'Presented a business idea and received funding from UIHP for innovative application development.'
     },
     {
       type: 'Volunteering',

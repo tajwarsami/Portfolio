@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { FiMenu, FiX } from 'react-icons/fi'
+import { FiDownload, FiMenu, FiX } from 'react-icons/fi'
 
 const navLinks = [
   { name: 'About', href: '#about' },
@@ -10,6 +10,7 @@ const navLinks = [
 ]
 
 export default function Navbar() {
+  const publicPath = import.meta.env.BASE_URL
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('hero')
@@ -176,8 +177,11 @@ export default function Navbar() {
               {link.name}
             </a>
           ))}
+          <a href={`${publicPath}resume.pdf`} className="btn btn-ghost" style={{ padding: '0.8rem 1.5rem' }} download onClick={() => setIsMobileMenuOpen(false)}>
+            <FiDownload /> Resume
+          </a>
           <a href="#contact" className="btn btn-primary" style={{ padding: '0.8rem 1.5rem', marginLeft: '1rem' }} onClick={(e) => handleNavClick(e, '#contact')}>
-            Start Project
+            Contact Me
           </a>
         </div>
 
