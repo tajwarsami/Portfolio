@@ -2,11 +2,13 @@ const express = require('express')
 const cors = require('cors')
 const dotenv = require('dotenv')
 const nodemailer = require('nodemailer')
+const path = require('path')
 
 dotenv.config()
 
 const app = express()
 const PORT = process.env.PORT || 5000
+const clientPublicPath = path.join(__dirname, '..', 'client', 'public')
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
     '&': '&amp;',
     '<': '&lt;',
@@ -21,6 +23,10 @@ app.use(cors({
 }))
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
+app.get('/favicon.ico', (_req, res) => {
+    res.type('image/svg+xml').sendFile(path.join(clientPublicPath, 'favicon.ico'))
+})
+app.use('/favicon.svg', express.static(path.join(clientPublicPath, 'favicon.svg')))
 
 app.get('/api/health', (req, res) => {
     res.json({ status: 'ok', message: 'Portfolio API is running 🚀' })
